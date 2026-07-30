@@ -182,15 +182,22 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("pass --bundle PATH or --download")
 
     index = build(bundle)
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(
+    # Resolve before use: --out may be relative, and relative_to() below raises
+    # on any path that is not already under the repo root.
+    out = args.out.resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
         json.dumps(index, separators=(",", ":"), ensure_ascii=False), encoding="utf-8"
     )
-    size_mb = args.out.stat().st_size / 1_048_576
+    size_mb = out.stat().st_size / 1_048_576
+    try:
+        shown = out.relative_to(REPO_ROOT)
+    except ValueError:
+        shown = out
     print(
         f"ATT&CK v{index['attack_version']}: "
         f"{len(index['techniques'])} techniques, {len(index['entities'])} entities "
-        f"-> {args.out.relative_to(REPO_ROOT)} ({size_mb:.1f} MB)",
+        f"-> {shown} ({size_mb:.1f} MB)",
         file=sys.stderr,
     )
     return 0
