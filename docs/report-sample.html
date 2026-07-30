@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ttpmap — SALT MERIDIAN incident report</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1c1e; --muted: #5f6570; --line: #e3e6ea;
+    --card: #f7f8fa; --high: #c0392b; --moderate: #b9770e; --low: #7d8590;
+    --mark: #ffe9a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c; --fg: #e6e8eb; --muted: #9aa3af; --line: #2b2f36;
+      --card: #1d2025; --high: #ff6b5e; --moderate: #f0a93c; --low: #8b95a1;
+      --mark: #5a4a1a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1.25rem 4rem; background: var(--bg); color: var(--fg);
+    font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 60rem; margin: 0 auto; }
+  h1 { font-size: 1.4rem; margin: 0 0 .3rem; }
+  h2 { font-size: 1.05rem; margin: 2.2rem 0 .6rem; }
+  .sub { color: var(--muted); font-size: .87rem; margin: 0 0 1.4rem; }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: .8rem 1rem;
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    font-size: .87rem; margin-bottom: 1.2rem;
+  }
+  .stats b { font-variant-numeric: tabular-nums; }
+  .pill {
+    display: inline-block; padding: .12rem .5rem; margin: .12rem .2rem .12rem 0;
+    border: 1px solid var(--line); border-radius: 999px; font-size: .78rem;
+    color: var(--muted);
+  }
+  .finding {
+    border: 1px solid var(--line); border-left: 3px solid var(--low);
+    border-radius: 8px; padding: .85rem 1rem; margin: .7rem 0; background: var(--card);
+  }
+  .finding.high { border-left-color: var(--high); }
+  .finding.moderate { border-left-color: var(--moderate); }
+  .finding header { display: flex; flex-wrap: wrap; gap: .55rem; align-items: baseline; }
+  .conf {
+    font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.02rem;
+    min-width: 2.6rem;
+  }
+  .band { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+  .band-high { color: var(--high); }
+  .band-moderate { color: var(--moderate); }
+  .band-low { color: var(--low); }
+  .tid { font-family: ui-monospace, Menlo, Consolas, monospace; color: inherit; }
+  .tname { font-weight: 600; }
+  .tactics { color: var(--muted); font-size: .8rem; margin: .15rem 0 .5rem; }
+  .badge {
+    font-size: .7rem; padding: .1rem .4rem; border-radius: 4px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  blockquote {
+    margin: .5rem 0 0; padding: .5rem .75rem; border-left: 2px solid var(--line);
+  }
+  blockquote p { margin: 0 0 .35rem; }
+  mark { background: var(--mark); color: inherit; padding: 0 .1rem; border-radius: 2px; }
+  ul.ev { margin: .2rem 0 0; padding-left: 1rem; font-size: .82rem; color: var(--muted); }
+  .k {
+    display: inline-block; min-width: 3.6rem; font-size: .7rem; text-transform: uppercase;
+    letter-spacing: .04em; margin-right: .4rem;
+  }
+  .k-cue { color: var(--high); }
+  .k-lexical { color: var(--low); }
+  .k-entity { color: var(--moderate); }
+  .off { font-size: .72rem; color: var(--muted); margin-top: .3rem; }
+  ul.plain { list-style: none; padding: 0; }
+  ul.plain li {
+    padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 6px;
+    margin-bottom: .35rem; background: var(--card); font-size: .87rem;
+  }
+  .scope {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .04em;
+    padding: .08rem .35rem; border-radius: 4px; border: 1px solid var(--line);
+    margin-right: .4rem;
+  }
+  .muted { color: var(--muted); }
+  .note { color: var(--muted); font-size: .84rem; margin: .2rem 0 .7rem; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85em; }
+  footer {
+    margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: .8rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>ATT&amp;CK mapping — SALT MERIDIAN incident report</h1>
+  <p class="sub">Generated 2026-07-30 06:04 UTC · ATT&amp;CK v19.1
+     · threshold 0.35</p>
+
+  <div class="stats">
+    <span><b>21</b> techniques mapped</span>
+    <span><b>12</b> implied parents</span>
+    <span><b>0</b> suppressed</span>
+    <span><b>21</b> sentences analyzed</span>
+  </div>
+
+  <div><span class='pill'>Credential Access</span><span class='pill'>Impact</span><span class='pill'>Discovery</span><span class='pill'>Stealth</span><span class='pill'>Collection</span><span class='pill'>Defense Impairment</span><span class='pill'>Execution</span><span class='pill'>Persistence</span><span class='pill'>Privilege Escalation</span><span class='pill'>Lateral Movement</span><span class='pill'>Command and Control</span><span class='pill'>Exfiltration</span><span class='pill'>Initial Access</span></div>
+
+  <section>
+    <h2>Findings</h2>
+    <p class="note">Confidence is <em>match</em> confidence — how strongly the text
+    supports this technique. It is not an ICD 203 probability judgment about what
+    happened, and the two vocabularies are kept separate on purpose.</p>
+    
+      <article class="finding high">
+        <header>
+          <span class="conf">0.99</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1003/001" rel="noreferrer noopener"
+             target="_blank">T1003.001</a>
+          <span class="tname">LSASS Memory</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Credential Access</div>
+        <blockquote><p>Roughly two hours later the operator
+<mark>dumped LSASS</mark> memory using a <mark>minidump of lsass</mark> and recovered credentials for a
+domain service account.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;dumped lsass&quot;</li><li><span class='k k-cue'>cue</span>cue phrase &quot;minidump of lsass&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “LSASS Memory” (score 0.56)</li></ul><div class='off'>chars 879–1017</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.99</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1486" rel="noreferrer noopener"
+             target="_blank">T1486</a>
+          <span class="tname">Data Encrypted for Impact</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Impact</div>
+        <blockquote><p>The <mark>ransomware</mark> <mark>appended the extension</mark>
+`.mrdn` and dropped a <mark>ransom note</mark> in every directory it touched.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;ransomware&quot;</li><li><span class='k k-cue'>cue</span>cue phrase &quot;appended the extension&quot;</li><li><span class='k k-cue'>cue</span>cue phrase &quot;ransom note&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Data Encrypted for Impact” (score 0.11)</li></ul><div class='off'>chars 1596–1698</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.99</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1490" rel="noreferrer noopener"
+             target="_blank">T1490</a>
+          <span class="tname">Inhibit System Recovery</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Impact</div>
+        <blockquote><p>They then disabled Windows Defender on the
+hypervisor hosts, cleared the Windows event logs, and <mark>deleted volume shadow
+copies</mark> with `<mark>vssadmin delete shadows</mark>`.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;deleted volume shadow copies&quot;</li><li><span class='k k-cue'>cue</span>cue phrase &quot;vssadmin delete shadows&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Inhibit System Recovery” (score 0.23)</li></ul><div class='off'>chars 1396–1553</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.98</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1087/002" rel="noreferrer noopener"
+             target="_blank">T1087.002</a>
+          <span class="tname">Domain Account</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Discovery</div>
+        <blockquote><p>Using those credentials the operator <mark>enumerated domain accounts</mark> and <mark>queried
+Active Directory for users</mark>, then enumerated domain admin group membership.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;enumerated domain accounts&quot;</li><li><span class='k k-cue'>cue</span>cue phrase &quot;queried active directory for users&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Domain Account” (score 0.31)</li></ul><div class='off'>chars 1019–1169</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.94</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1027/002" rel="noreferrer noopener"
+             target="_blank">T1027.002</a>
+          <span class="tname">Software Packing</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Stealth</div>
+        <blockquote><p>The loader was <mark>UPX-packed</mark> and decrypted its
+payload in memory before execution.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;upx-packed&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Software Packing” (score 0.47)</li></ul><div class='off'>chars 682–761</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.93</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1560/001" rel="noreferrer noopener"
+             target="_blank">T1560.001</a>
+          <span class="tname">Archive via Utility</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Collection</div>
+        <blockquote><p>Before deployment the operator <mark>compressed the collected files into a RAR archive</mark>
+and uploaded the archive to MEGA.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;compressed into a rar archive&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Archive via Utility” (score 0.40)</li></ul><div class='off'>chars 1281–1395</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.93</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1685/005" rel="noreferrer noopener"
+             target="_blank">T1685.005</a>
+          <span class="tname">Clear Windows Event Logs</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Defense Impairment</div>
+        <blockquote><p>They then disabled Windows Defender on the
+hypervisor hosts, <mark>cleared the Windows event logs</mark>, and deleted volume shadow
+copies with `vssadmin delete shadows`.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;cleared the windows event logs&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Clear Windows Event Logs” (score 0.39)</li></ul><div class='off'>chars 1396–1553</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.93</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1053/005" rel="noreferrer noopener"
+             target="_blank">T1053.005</a>
+          <span class="tname">Scheduled Task</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Execution, Persistence, Privilege Escalation</div>
+        <blockquote><p>The implant established persistence by creating a <mark>scheduled task</mark> named
+`EdgeUpdateCheck` that ran every 30 minutes.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;scheduled task&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Scheduled Task” (score 0.39)</li></ul><div class='off'>chars 763–878</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.93</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1059/001" rel="noreferrer noopener"
+             target="_blank">T1059.001</a>
+          <span class="tname">PowerShell</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Execution</div>
+        <blockquote><p>The document launched an <mark>encoded PowerShell command</mark>, which retrieved additional
+binaries from the C2 over HTTPS.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;encoded powershell command&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “PowerShell” (score 0.28)</li></ul><div class='off'>chars 569–681</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.93</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1685" rel="noreferrer noopener"
+             target="_blank">T1685</a>
+          <span class="tname">Disable or Modify Tools</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Defense Impairment</div>
+        <blockquote><p>They then <mark>disabled Windows Defender</mark> on the
+hypervisor hosts, cleared the Windows event logs, and deleted volume shadow
+copies with `vssadmin delete shadows`.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;disabled windows defender&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Disable or Modify Tools” (score 0.18)</li></ul><div class='off'>chars 1396–1553</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.92</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1489" rel="noreferrer noopener"
+             target="_blank">T1489</a>
+          <span class="tname">Service Stop</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Impact</div>
+        <blockquote><p><mark>Backup services
+were terminated</mark> immediately before encryption.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;terminated backup services&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Service Stop” (score 0.15)</li></ul><div class='off'>chars 1699–1761</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.92</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1021/001" rel="noreferrer noopener"
+             target="_blank">T1021.001</a>
+          <span class="tname">Remote Desktop Protocol</span>
+          
+        </header>
+        <div class="tactics">Lateral Movement</div>
+        <blockquote><p>They
+<mark>moved laterally over RDP</mark> to two file servers and copied the tooling to the remote
+host via the C$ share.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;moved laterally over rdp&quot;</li></ul><div class='off'>chars 1170–1279</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.92</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1069/002" rel="noreferrer noopener"
+             target="_blank">T1069.002</a>
+          <span class="tname">Domain Groups</span>
+          
+        </header>
+        <div class="tactics">Discovery</div>
+        <blockquote><p>Using those credentials the operator enumerated domain accounts and queried
+Active Directory for users, then <mark>enumerated domain admin group membership</mark>.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;enumerated domain admin group membership&quot;</li></ul><div class='off'>chars 1019–1169</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.92</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1071/001" rel="noreferrer noopener"
+             target="_blank">T1071.001</a>
+          <span class="tname">Web Protocols</span>
+          
+        </header>
+        <div class="tactics">Command and Control</div>
+        <blockquote><p>The document launched an encoded PowerShell command, which retrieved additional
+binaries from the <mark>C2 over HTTPS</mark>.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;c2 over https&quot;</li></ul><div class='off'>chars 569–681</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.92</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1105" rel="noreferrer noopener"
+             target="_blank">T1105</a>
+          <span class="tname">Ingress Tool Transfer</span>
+          
+        </header>
+        <div class="tactics">Command and Control</div>
+        <blockquote><p>The document launched an encoded PowerShell command, which <mark>retrieved additional
+binaries from the C2</mark> over HTTPS.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;retrieved additional binaries from the c2&quot;</li></ul><div class='off'>chars 569–681</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.92</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1567/002" rel="noreferrer noopener"
+             target="_blank">T1567.002</a>
+          <span class="tname">Exfiltration to Cloud Storage</span>
+          
+        </header>
+        <div class="tactics">Exfiltration</div>
+        <blockquote><p>Before deployment the operator compressed the collected files into a RAR <mark>archive
+and uploaded the archive to MEGA</mark>.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;uploaded the archive to mega&quot;</li></ul><div class='off'>chars 1281–1395</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.81</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1566/001" rel="noreferrer noopener"
+             target="_blank">T1566.001</a>
+          <span class="tname">Spearphishing Attachment</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Initial Access</div>
+        <blockquote><p>Initial
+access was through a spearphishing email carrying a <mark>macro-enabled document</mark> sent
+to four accounts in the accounts-payable group.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;macro-enabled document&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Spearphishing Attachment” (score 0.34)</li></ul><div class='off'>chars 377–512</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.81</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1021/002" rel="noreferrer noopener"
+             target="_blank">T1021.002</a>
+          <span class="tname">SMB/Windows Admin Shares</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Lateral Movement</div>
+        <blockquote><p>They
+moved laterally over RDP to two file servers and copied the tooling to the remote
+host via the <mark>C$ share</mark>.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;c$ share&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “SMB/Windows Admin Shares” (score 0.33)</li></ul><div class='off'>chars 1170–1279</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.81</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1570" rel="noreferrer noopener"
+             target="_blank">T1570</a>
+          <span class="tname">Lateral Tool Transfer</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Lateral Movement</div>
+        <blockquote><p>They
+moved laterally over RDP to two file servers and <mark>copied the tooling to the remote
+host</mark> via the C$ share.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;copied the tooling to the remote host&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Lateral Tool Transfer” (score 0.32)</li></ul><div class='off'>chars 1170–1279</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.78</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1140" rel="noreferrer noopener"
+             target="_blank">T1140</a>
+          <span class="tname">Deobfuscate/Decode Files or Information</span>
+          
+        </header>
+        <div class="tactics">Stealth</div>
+        <blockquote><p>The loader was UPX-packed and <mark>decrypted its
+payload</mark> in memory before execution.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;decrypts its payload&quot;</li></ul><div class='off'>chars 682–761</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.78</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1204/002" rel="noreferrer noopener"
+             target="_blank">T1204.002</a>
+          <span class="tname">Malicious File</span>
+          
+        </header>
+        <div class="tactics">Execution</div>
+        <blockquote><p>One recipient <mark>enabled the macro</mark>.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;enabled the macro&quot;</li></ul><div class='off'>chars 513–545</div></blockquote>
+      </article>
+  </section>
+  
+    <section>
+      <h2>Implied parent techniques</h2>
+      <p class="note">Inferred from a confident sub-technique rather than observed
+      in the text. Excluded from precision and recall scoring.</p>
+      <ul class="plain"><li><code>T1003</code> OS Credential Dumping <span class='muted'>inferred from T1003.001</span></li><li><code>T1087</code> Account Discovery <span class='muted'>inferred from T1087.002</span></li><li><code>T1027</code> Obfuscated Files or Information <span class='muted'>inferred from T1027.002</span></li><li><code>T1560</code> Archive Collected Data <span class='muted'>inferred from T1560.001</span></li><li><code>T1053</code> Scheduled Task/Job <span class='muted'>inferred from T1053.005</span></li><li><code>T1059</code> Command and Scripting Interpreter <span class='muted'>inferred from T1059.001</span></li><li><code>T1021</code> Remote Services <span class='muted'>inferred from T1021.001</span></li><li><code>T1069</code> Permission Groups Discovery <span class='muted'>inferred from T1069.002</span></li><li><code>T1071</code> Application Layer Protocol <span class='muted'>inferred from T1071.001</span></li><li><code>T1567</code> Exfiltration Over Web Service <span class='muted'>inferred from T1567.002</span></li><li><code>T1566</code> Phishing <span class='muted'>inferred from T1566.001</span></li><li><code>T1204</code> User Execution <span class='muted'>inferred from T1204.002</span></li></ul>
+    </section>
+  
+
+  <footer>
+    Generated by ttpmap. ATT&amp;CK® is a registered trademark of The MITRE
+    Corporation; technique data is redistributed under the
+    <a href="https://attack.mitre.org/resources/terms-of-use/"
+       rel="noreferrer noopener" target="_blank">ATT&amp;CK Terms of Use</a>.
+    Findings are candidate mappings for analyst review, not conclusions.
+  </footer>
+</main>
+</body>
+</html>
