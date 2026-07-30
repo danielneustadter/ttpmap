@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ttpmap — INC-4417 scoping note</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1c1e; --muted: #5f6570; --line: #e3e6ea;
+    --card: #f7f8fa; --high: #c0392b; --moderate: #b9770e; --low: #7d8590;
+    --mark: #ffe9a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c; --fg: #e6e8eb; --muted: #9aa3af; --line: #2b2f36;
+      --card: #1d2025; --high: #ff6b5e; --moderate: #f0a93c; --low: #8b95a1;
+      --mark: #5a4a1a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1.25rem 4rem; background: var(--bg); color: var(--fg);
+    font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 60rem; margin: 0 auto; }
+  h1 { font-size: 1.4rem; margin: 0 0 .3rem; }
+  h2 { font-size: 1.05rem; margin: 2.2rem 0 .6rem; }
+  .sub { color: var(--muted); font-size: .87rem; margin: 0 0 1.4rem; }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: .8rem 1rem;
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    font-size: .87rem; margin-bottom: 1.2rem;
+  }
+  .stats b { font-variant-numeric: tabular-nums; }
+  .pill {
+    display: inline-block; padding: .12rem .5rem; margin: .12rem .2rem .12rem 0;
+    border: 1px solid var(--line); border-radius: 999px; font-size: .78rem;
+    color: var(--muted);
+  }
+  .finding {
+    border: 1px solid var(--line); border-left: 3px solid var(--low);
+    border-radius: 8px; padding: .85rem 1rem; margin: .7rem 0; background: var(--card);
+  }
+  .finding.high { border-left-color: var(--high); }
+  .finding.moderate { border-left-color: var(--moderate); }
+  .finding header { display: flex; flex-wrap: wrap; gap: .55rem; align-items: baseline; }
+  .conf {
+    font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.02rem;
+    min-width: 2.6rem;
+  }
+  .band { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+  .band-high { color: var(--high); }
+  .band-moderate { color: var(--moderate); }
+  .band-low { color: var(--low); }
+  .tid { font-family: ui-monospace, Menlo, Consolas, monospace; color: inherit; }
+  .tname { font-weight: 600; }
+  .tactics { color: var(--muted); font-size: .8rem; margin: .15rem 0 .5rem; }
+  .badge {
+    font-size: .7rem; padding: .1rem .4rem; border-radius: 4px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  blockquote {
+    margin: .5rem 0 0; padding: .5rem .75rem; border-left: 2px solid var(--line);
+  }
+  blockquote p { margin: 0 0 .35rem; }
+  mark { background: var(--mark); color: inherit; padding: 0 .1rem; border-radius: 2px; }
+  ul.ev { margin: .2rem 0 0; padding-left: 1rem; font-size: .82rem; color: var(--muted); }
+  .k {
+    display: inline-block; min-width: 3.6rem; font-size: .7rem; text-transform: uppercase;
+    letter-spacing: .04em; margin-right: .4rem;
+  }
+  .k-cue { color: var(--high); }
+  .k-lexical { color: var(--low); }
+  .k-entity { color: var(--moderate); }
+  .off { font-size: .72rem; color: var(--muted); margin-top: .3rem; }
+  ul.plain { list-style: none; padding: 0; }
+  ul.plain li {
+    padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 6px;
+    margin-bottom: .35rem; background: var(--card); font-size: .87rem;
+  }
+  .scope {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .04em;
+    padding: .08rem .35rem; border-radius: 4px; border: 1px solid var(--line);
+    margin-right: .4rem;
+  }
+  .muted { color: var(--muted); }
+  .note { color: var(--muted); font-size: .84rem; margin: .2rem 0 .7rem; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85em; }
+  footer {
+    margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: .8rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>ATT&amp;CK mapping — INC-4417 scoping note</h1>
+  <p class="sub">Generated 2026-07-30 06:04 UTC · ATT&amp;CK v19.1
+     · threshold 0.35</p>
+
+  <div class="stats">
+    <span><b>5</b> techniques mapped</span>
+    <span><b>1</b> implied parents</span>
+    <span><b>9</b> suppressed</span>
+    <span><b>22</b> sentences analyzed</span>
+  </div>
+
+  <div><span class='pill'>Discovery</span><span class='pill'>Collection</span><span class='pill'>Stealth</span><span class='pill'>Persistence</span><span class='pill'>Privilege Escalation</span><span class='pill'>Initial Access</span></div>
+
+  <section>
+    <h2>Findings</h2>
+    <p class="note">Confidence is <em>match</em> confidence — how strongly the text
+    supports this technique. It is not an ICD 203 probability judgment about what
+    happened, and the two vocabularies are kept separate on purpose.</p>
+    
+      <article class="finding high">
+        <header>
+          <span class="conf">0.93</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1057" rel="noreferrer noopener"
+             target="_blank">T1057</a>
+          <span class="tname">Process Discovery</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Discovery</div>
+        <blockquote><p>Following authentication they <mark>enumerated
+running processes</mark> and collected hostname and OS details on the jump host.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;enumerated running processes&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Process Discovery” (score 0.26)</li></ul><div class='off'>chars 338–452</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.81</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1560/001" rel="noreferrer noopener"
+             target="_blank">T1560.001</a>
+          <span class="tname">Archive via Utility</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Collection</div>
+        <blockquote><p>We confirmed the
+archive was created using a renamed copy of <mark>WinRAR</mark>.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;winrar&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Archive via Utility” (score 0.34)</li></ul><div class='off'>chars 519–587</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.81</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1078" rel="noreferrer noopener"
+             target="_blank">T1078</a>
+          <span class="tname">Valid Accounts</span>
+          <span class='badge corr' title='supported by more than one independent evidence channel'>corroborated</span>
+        </header>
+        <div class="tactics">Stealth, Persistence, Privilege Escalation, Initial Access</div>
+        <blockquote><p>The operator authenticated to the Citrix gateway using <mark>compromised credentials</mark>
+belonging to a contractor account.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;compromised credentials&quot;</li><li><span class='k k-lexical'>lexical</span>retrieval match on “Valid Accounts” (score 0.27)</li></ul><div class='off'>chars 224–337</div></blockquote>
+      </article>
+      <article class="finding high">
+        <header>
+          <span class="conf">0.78</span>
+          <span class="band band-high">high</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1082" rel="noreferrer noopener"
+             target="_blank">T1082</a>
+          <span class="tname">System Information Discovery</span>
+          
+        </header>
+        <div class="tactics">Discovery</div>
+        <blockquote><p>Following authentication they enumerated
+running processes and <mark>collected hostname and OS details</mark> on the jump host.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;collected hostname and os details&quot;</li></ul><div class='off'>chars 338–452</div></blockquote>
+      </article>
+      <article class="finding moderate">
+        <header>
+          <span class="conf">0.55</span>
+          <span class="band band-moderate">moderate</span>
+          <a class="tid" href="https://attack.mitre.org/techniques/T1133" rel="noreferrer noopener"
+             target="_blank">T1133</a>
+          <span class="tname">External Remote Services</span>
+          
+        </header>
+        <div class="tactics">Persistence, Initial Access</div>
+        <blockquote><p>The operator <mark>authenticated to the Citrix gateway</mark> using compromised credentials
+belonging to a contractor account.</p><ul class='ev'><li><span class='k k-cue'>cue</span>cue phrase &quot;authenticated to the gateway&quot;</li></ul><div class='off'>chars 224–337</div></blockquote>
+      </article>
+  </section>
+  
+    <section>
+      <h2>Implied parent techniques</h2>
+      <p class="note">Inferred from a confident sub-technique rather than observed
+      in the text. Excluded from precision and recall scoring.</p>
+      <ul class="plain"><li><code>T1560</code> Archive Collected Data <span class='muted'>inferred from T1560.001</span></li></ul>
+    </section>
+  
+    <section>
+      <h2>Deliberately not mapped</h2>
+      <p class="note">These phrases matched a technique but sit in a negated,
+      hypothetical, or advisory clause. They are shown so the suppression is
+      auditable rather than invisible.</p>
+      <ul class="plain suppressed"><li><span class='scope scope-negated'>negated</span> <code>T1021.001</code> Remote Desktop Protocol<br><span class='muted'>trigger: no — “We found no evidence of lateral movement over RDP.”</span></li><li><span class='scope scope-negated'>negated</span> <code>T1567.002</code> Exfiltration to Cloud Storage<br><span class='muted'>trigger: was not — “Exfiltration to cloud storage was not observed, and outbound traffic to file-sharing providers during the window was consistent with normal business use.”</span></li><li><span class='scope scope-negated'>negated</span> <code>T1003.001</code> LSASS Memory<br><span class='muted'>trigger: found none — “There was no indication of credential dumping on any host in scope; we specifically checked for a minidump of lsass and found none.”</span></li><li><span class='scope scope-negated'>negated</span> <code>T1685.005</code> Clear Windows Event Logs<br><span class='muted'>trigger: did not — “The event logs were intact on all in-scope systems, so we assess that the operator did not clear the Windows event logs.”</span></li><li><span class='scope scope-negated'>negated</span> <code>T1486</code> Data Encrypted for Impact<br><span class='muted'>trigger: was not — “Ransomware was not deployed.”</span></li><li><span class='scope scope-negated'>negated</span> <code>T1486</code> Data Encrypted for Impact<br><span class='muted'>trigger: No — “No ransom note was recovered, and no encrypted files were identified.”</span></li><li><span class='scope scope-negated'>negated</span> <code>T1486</code> Data Encrypted for Impact<br><span class='muted'>trigger: no — “No ransom note was recovered, and no encrypted files were identified.”</span></li><li><span class='scope scope-hypothetical'>hypothetical</span> <code>T1110.004</code> Credential Stuffing<br><span class='muted'>trigger: leaves the organization open to — “Separately, the absence of MFA on the contractor population leaves the organization open to further credential stuffing.”</span></li><li><span class='scope scope-advisory'>advisory</span> <code>T1059.001</code> PowerShell<br><span class='muted'>trigger: Consider blocking — “Consider blocking PowerShell for standard users and enforcing MFA before the next audit cycle.”</span></li></ul>
+    </section>
+
+  <footer>
+    Generated by ttpmap. ATT&amp;CK® is a registered trademark of The MITRE
+    Corporation; technique data is redistributed under the
+    <a href="https://attack.mitre.org/resources/terms-of-use/"
+       rel="noreferrer noopener" target="_blank">ATT&amp;CK Terms of Use</a>.
+    Findings are candidate mappings for analyst review, not conclusions.
+  </footer>
+</main>
+</body>
+</html>

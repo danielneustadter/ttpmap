@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# The upstream STIX bundle is ~53 MB and is a build input, not a source artifact.
+# data/attack_index.json (1.4 MB, derived) IS committed so the tool works offline
+# on clone with no network access.
+enterprise-attack.json
+*.stix.json
+
+# Generated reports
+out/
+*.local.html
